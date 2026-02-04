@@ -23,5 +23,6 @@ Route::middleware(['auth','role:siswa'])->group(function () {
 Route::middleware(['auth','role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'dashboard']);
     Route::get('/admin/aspirasi', [AdminController::class, 'index']);
-    Route::post('/admin/aspirasi/{id}', [AdminController::class, 'update']);
+    Route::put('/admin/aspirasi/{id}', [AdminController::class, 'update']); 
+    Route::get('/admin/aspirasi/{id}/edit', [AdminController::class, 'edit']);
 });

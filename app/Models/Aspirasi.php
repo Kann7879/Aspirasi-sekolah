@@ -15,6 +15,7 @@ class Aspirasi extends Model
         'judul',
         'isi',
         'status',
+        'feedback',
     ];
 
     public function user()

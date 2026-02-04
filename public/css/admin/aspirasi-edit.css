@@ -1,0 +1,459 @@
+/* ====== EDIT ASPIRASI PAGE ====== */
+:root {
+    --primary: #4361ee;
+    --primary-light: #5a7bf5;
+    --primary-dark: #3a56d4;
+    --secondary: #7209b7;
+    --success: #06d6a0;
+    --warning: #ffd166;
+    --danger: #ef476f;
+    --info: #4cc9f0;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --gray: #6c757d;
+    --border: #e9ecef;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.1);
+    --radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ====== BASE STYLES ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #f0f4f8 100%);
+    min-height: 100vh;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+.aspirasi-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ====== HEADER ====== */
+.aspirasi-header {
+    background: white;
+    border-radius: var(--radius);
+    padding: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.aspirasi-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+.aspirasi-header h1 {
+    color: var(--dark);
+    font-size: 28px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0;
+}
+
+.aspirasi-header h1 i {
+    color: var(--primary);
+    font-size: 32px;
+}
+
+.action-btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.2);
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.action-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(67, 97, 238, 0.3);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #2f46c9 100%);
+}
+
+/* ====== ASPIRASI CARD ====== */
+.aspirasi-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.aspirasi-card h3 {
+    color: var(--dark);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border);
+}
+
+.aspirasi-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+}
+
+/* ====== FORM STYLES ====== */
+form {
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group label i {
+    color: var(--primary);
+    width: 20px;
+}
+
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    transition: var(--transition);
+    background: white;
+    color: var(--dark);
+}
+
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+.form-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%234361ee' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 14px;
+    padding-right: 50px;
+    cursor: pointer;
+}
+
+.form-group select option {
+    padding: 12px;
+    font-size: 15px;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+/* Status styling dalam select */
+.form-group select option[value="menunggu"] {
+    position: relative;
+    padding-left: 30px;
+}
+
+.form-group select option[value="menunggu"]::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--warning);
+}
+
+.form-group select option[value="diproses"] {
+    position: relative;
+    padding-left: 30px;
+}
+
+.form-group select option[value="diproses"]::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--info);
+}
+
+.form-group select option[value="selesai"] {
+    position: relative;
+    padding-left: 30px;
+}
+
+.form-group select option[value="selesai"]::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--success);
+}
+
+/* ====== SUBMIT BUTTON ====== */
+.btn-submit {
+    background: linear-gradient(135deg, var(--success) 0%, #05c08f 100%);
+    color: white;
+    border: none;
+    padding: 18px 36px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+    font-size: 17px;
+    box-shadow: 0 4px 15px rgba(6, 214, 160, 0.2);
+    width: 100%;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 214, 160, 0.3);
+    background: linear-gradient(135deg, #05c08f 0%, #04a777 100%);
+}
+
+/* ====== RESPONSIVE DESIGN ====== */
+@media (max-width: 768px) {
+    .aspirasi-container {
+        padding: 15px;
+    }
+    
+    .aspirasi-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+        gap: 15px;
+    }
+    
+    .aspirasi-header::before {
+        width: 100%;
+        height: 6px;
+    }
+    
+    .aspirasi-header h1 {
+        font-size: 24px;
+        justify-content: center;
+    }
+    
+    .action-btn-primary {
+        width: 100%;
+        justify-content: center;
+        padding: 14px;
+    }
+    
+    .aspirasi-card {
+        padding: 25px;
+    }
+    
+    .aspirasi-card h3 {
+        font-size: 20px;
+    }
+    
+    .aspirasi-card p {
+        font-size: 15px;
+        padding: 15px;
+    }
+    
+    .form-group select,
+    .form-group textarea {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+    
+    .form-group select {
+        padding-right: 45px;
+        background-position: right 16px center;
+    }
+    
+    .btn-submit {
+        padding: 16px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .aspirasi-container {
+        padding: 10px;
+    }
+    
+    .aspirasi-header,
+    .aspirasi-card {
+        padding: 20px;
+    }
+    
+    .aspirasi-header h1 {
+        font-size: 22px;
+        gap: 12px;
+    }
+    
+    .aspirasi-header h1 i {
+        font-size: 26px;
+    }
+    
+    .aspirasi-card h3 {
+        font-size: 18px;
+    }
+    
+    .aspirasi-card p {
+        font-size: 14px;
+        padding: 12px;
+    }
+    
+    .form-group label {
+        font-size: 15px;
+    }
+    
+    .form-group select,
+    .form-group textarea {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+    
+    .btn-submit {
+        padding: 14px;
+        font-size: 15px;
+    }
+}
+
+/* ====== SCROLLBAR STYLING ====== */
+textarea::-webkit-scrollbar {
+    width: 8px;
+}
+
+textarea::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* ====== ANIMATIONS ====== */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.aspirasi-card {
+    animation: slideIn 0.4s ease-out;
+}
+
+/* ====== FORM FOCUS STATES ====== */
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+/* ====== TRANSITION EFFECTS ====== */
+.form-group select,
+.form-group textarea,
+.btn-submit,
+.action-btn-primary {
+    transition: var(--transition);
+}
+
+/* ====== TOUCH FRIENDLY ====== */
+@media (max-width: 768px) {
+    .form-group select,
+    .form-group textarea,
+    .btn-submit {
+        min-height: 52px;
+    }
+    
+    .action-btn-primary {
+        min-height: 48px;
+    }
+}
+
+/* ====== ACCESSIBILITY ====== */
+.form-group select:focus-visible,
+.form-group textarea:focus-visible,
+.btn-submit:focus-visible,
+.action-btn-primary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ====== UTILITIES ====== */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
